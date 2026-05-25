@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>舒緩肩頸壓力｜居家按摩小技巧互動版</title>
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --card: #ffffff;
+      --text: #333;
+      --primary: #16a085;
+      --secondary: #2c3e50;
+      --muted: #7f8c8d;
+      --correct: #dff7ef;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .deck {
+      width: min(960px, 100%);
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      padding: 44px;
+      min-height: 560px;
+    }
+    .slide.active { display: block; }
+    h1 { color: var(--secondary); margin: 0 0 10px; }
+    h2 { color: var(--primary); margin-top: 0; }
+    h3 { margin-top: 0; }
+    p, li { line-height: 1.8; }
+    .hint { color: var(--muted); font-size: 0.95rem; }
+    .choices { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+    .choice {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .choice:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .choice.correct {
+      background: var(--correct);
+      border-color: #7bdcb5;
+      font-weight: 700;
+    }
+    .tip {
+      background: #f9fffc;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 14px;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-top: 1px solid #eee;
+      background: #fafafa;
+    }
+    button {
+      border: 0;
+      background: var(--secondary);
+      color: white;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:disabled { background: #c4c4c4; cursor: not-allowed; }
+    .progress { color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <section class="slide active">
+      <h1>舒緩肩頸壓力</h1>
+      <h2>—— 居家按摩小技巧 ——</h2>
+      <p>歡迎來到互動版複習！用左右按鈕切換題目，也可以點選選項看正確答案。</p>
+    </section>
+
+    <section class="slide">
+      <h2>第 1 頁：測驗開始！</h2>
+      <h3>你學會按摩了嗎？ 🤔</h3>
+      <p>透過這五個小問題，複習我們學過的居家按摩技巧。</p>
+      <p class="hint">💡 來源小提醒：動作要輕柔，不要用力按壓。</p>
+    </section>
+
+    <section class="slide">
+      <h2>第 2 頁：問題一</h2>
+      <h3>按摩的第一步在哪裡？</h3>
+      <ul class="choices" data-correct="1">
+        <li class="choice">(A) 額頭</li>
+        <li class="choice">(B) 脖子的中間</li>
+        <li class="choice">(C) 手肘</li>
+      </ul>
+      <div class="tip">💡 技巧說明：按摩要從脖子中間開始。</div>
+    </section>
+
+    <section class="slide">
+      <h2>第 3 頁：問題二</h2>
+      <h3>手部動作要怎麼做？</h3>
+      <ul class="choices" data-correct="0">
+        <li class="choice">(A) 順時鐘畫圈圈</li>
+        <li class="choice">(B) 上下用力搓</li>
+        <li class="choice">(C) 左右拍打</li>
+      </ul>
+      <div class="tip">💡 技巧說明：在脖子與肩膀處，都要以順時鐘方向畫圈圈。</div>
+    </section>
+
+    <section class="slide">
+      <h2>第 4 頁：問題三</h2>
+      <h3>兩邊肩膀的按摩順序是什麼？</h3>
+      <ul class="choices" data-correct="2">
+        <li class="choice">(A) 只按右邊</li>
+        <li class="choice">(B) 只按左邊</li>
+        <li class="choice">(C) 兩邊都要按，左右順序不拘</li>
+      </ul>
+      <div class="tip">💡 技巧說明：右邊的肩膀與左邊的肩膀都要進行一樣的按摩動作。</div>
+    </section>
+
+    <section class="slide">
+      <h2>第 5 頁：問題四</h2>
+      <h3>按摩時的節奏口訣是什麼？</h3>
+      <ul class="choices" data-correct="1">
+        <li class="choice">(A) 大力大力，快快快</li>
+        <li class="choice">(B) 一二三，四五六</li>
+        <li class="choice">(C) 預備起，一二三</li>
+      </ul>
+      <div class="tip">💡 技巧說明：配合「一二三，四五六」的節奏，能讓按摩更穩定。</div>
+    </section>
+
+    <section class="slide">
+      <h2>第 6 頁：問題五</h2>
+      <h3>按摩時要怎麼呼吸？</h3>
+      <ul class="choices" data-correct="2">
+        <li class="choice">(A) 屏住呼吸</li>
+        <li class="choice">(B) 快速呼吸</li>
+        <li class="choice">(C) 呼吸放慢</li>
+      </ul>
+      <div class="tip">💡 技巧說明：按摩時呼吸放慢，身體會感覺更放鬆。</div>
+    </section>
+
+    <section class="slide">
+      <h2>第 7 頁：按摩小結與叮嚀</h2>
+      <h3>📌 重點回顧</h3>
+      <ul>
+        <li>🔹 <strong>動作輕柔</strong> —— 不要過度施壓。</li>
+        <li>🔹 <strong>持之以恆</strong> —— 每天只需幾分鐘，就能讓肩頸更舒適。</li>
+        <li>🔹 <strong>調節呼吸</strong> —— 呼吸放慢是放鬆的關鍵。</li>
+      </ul>
+    </section>
+
+    <div class="controls">
+      <button id="prev">上一頁</button>
+      <div class="progress" id="progress"></div>
+      <button id="next">下一頁</button>
+    </div>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const progress = document.getElementById('progress');
+    let index = 0;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+      progress.textContent = `第 ${index + 1} / ${slides.length} 頁`;
+    }
+
+    prevBtn.addEventListener('click', () => { if (index > 0) { index--; render(); } });
+    nextBtn.addEventListener('click', () => { if (index < slides.length - 1) { index++; render(); } });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' && index < slides.length - 1) { index++; render(); }
+      if (e.key === 'ArrowLeft' && index > 0) { index--; render(); }
+    });
+
+    document.querySelectorAll('.choices').forEach((list) => {
+      const correctIndex = Number(list.dataset.correct);
+      list.querySelectorAll('.choice').forEach((choice, i) => {
+        choice.addEventListener('click', () => {
+          list.querySelectorAll('.choice').forEach(c => c.classList.remove('correct'));
+          list.children[correctIndex].classList.add('correct');
+          if (i !== correctIndex) {
+            choice.style.opacity = '0.85';
+          }
+        });
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
